@@ -77,7 +77,7 @@ export async function uploadDocument(file: File): Promise<DocumentRecord> {
     throw new Error(uploadResult.error.message);
   }
 
-  const insertResponse = await getSupabaseAdmin()
+  const insertResponse = await (getSupabaseAdmin() as any)
     .from("documents")
     .insert([
       {
@@ -90,7 +90,7 @@ export async function uploadDocument(file: File): Promise<DocumentRecord> {
       },
     ])
     .select("id, filename, storage_path, uploaded_at, metadata")
-    .single() as Promise<{ data: DocumentRecord | null; error: any }>;
+    .single();
 
   const created = insertResponse.data;
 
@@ -110,7 +110,7 @@ export async function uploadDocument(file: File): Promise<DocumentRecord> {
     embedding: embeddings[index],
   }));
 
-  const { error: chunkError } = await getSupabaseAdmin()
+  const { error: chunkError } = await (getSupabaseAdmin() as any)
     .from("document_chunks")
     .insert(chunkRows);
 

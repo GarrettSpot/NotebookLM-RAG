@@ -8,7 +8,7 @@ export async function searchDocumentChunks(
   documentId?: string,
 ): Promise<DocumentChunkRecord[]> {
   const [queryEmbedding] = await createGeminiEmbeddings(query);
-  const { data, error } = await getSupabaseAdmin()
+  const { data, error } = await (getSupabaseAdmin() as any)
     .rpc("match_document_chunks", {
       query_embedding: queryEmbedding,
       top_k: topK,
